@@ -198,7 +198,7 @@ const fmtDate = d => { const [y,m,dd] = d.split('-'); return `${MONTHS[+m-1]} ${
 
 async function loadYear(y){
   if(YEARS[y]) return YEARS[y];
-  if(!LOADING[y]) LOADING[y] = fetch(`data/${y}.json`).then(r => r.json()).then(a => {
+  if(!LOADING[y]) LOADING[y] = fetch(`data/${y}.json?v=20261203b`).then(r => r.json()).then(a => {
     const m = {}; a.forEach(x => { m[x.id] = x; x.plain = x.h.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').toLowerCase(); });
     YEARS[y] = m; return m;
   });
@@ -376,7 +376,7 @@ $('who').onchange = () => { state.who = $('who').value; state.page = 0; go(); };
 $('prev').onclick = () => { state.page--; go(); window.scrollTo(0, $('status').offsetTop - 20); };
 $('next').onclick = () => { state.page++; go(); window.scrollTo(0, $('status').offsetTop - 20); };
 
-fetch('data/index.json').then(r => r.json()).then(d => {
+fetch('data/index.json?v=20261203b').then(r => r.json()).then(d => {
   IDX = d.items.sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id));
   IDX.forEach((it, i) => { BYID[it.id] = it; ORDER[it.id] = i; });
   $('topic').innerHTML += d.labels.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
