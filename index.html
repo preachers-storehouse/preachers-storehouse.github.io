@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Preacher's Storehouse</title>
+<meta name="description" content="Search and print tens of thousands of sermon illustrations and sermons gathered by Pastor David Holwick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vellum:#E9EDEF; --page:#FBFCFC; --ink:#1F2B3A; --ribbon:#7B2D2F;
+  --brass:#A9832F; --slate:#566170; --rule:#CDD4D9;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html{font-size:112.5%} /* 18px base */
+body{margin:0;background:var(--vellum);color:var(--ink);font-family:var(--serif);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--ribbon)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+
+/* masthead with ribbon */
+header.mast{position:relative;padding:2.4rem 0 1.4rem}
+.ribbon{position:absolute;top:0;right:1.5rem;width:1.6rem;height:5.2rem;background:var(--ribbon);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.mast h1{margin:0;font-size:2.35rem;line-height:1.1;font-weight:700;letter-spacing:-.01em;font-variation-settings:"opsz" 72;max-width:22ch}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast p{margin:.5rem 0 0;color:var(--slate);font-size:1rem;max-width:40rem}
+
+/* search */
+.search{background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:1.25rem;margin-bottom:1.5rem}
+.search label.big{display:block;font-weight:600;margin-bottom:.4rem}
+.qrow{display:flex;gap:.6rem}
+#q{flex:1;min-width:0;font:inherit;font-size:1.15rem;padding:.65rem .8rem;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+button,.btn{font:inherit;font-size:1rem;cursor:pointer;border-radius:4px;padding:.6rem 1rem;border:2px solid var(--ink);background:var(--ink);color:#fff}
+button.quiet,.btn.quiet{background:transparent;color:var(--ink)}
+.hint{color:var(--slate);font-size:.9rem;margin:.55rem 0 0}
+.kinds{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;border:0;padding:0}
+.kinds legend{font-size:.95rem;color:var(--slate);margin-right:.4rem;float:left;padding-top:.3rem}
+.kinds input{position:absolute;opacity:0}
+.kinds label{border:1px solid var(--rule);border-radius:999px;padding:.25rem .85rem;cursor:pointer;font-size:.95rem;background:#fff}
+.kinds input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kinds input:focus-visible+label{outline:3px solid var(--brass);outline-offset:2px}
+
+/* results */
+#status{color:var(--slate);margin:0 0 .6rem;min-height:1.6em}
+ol.results{list-style:none;margin:0;padding:0;background:var(--page);border:1px solid var(--rule);border-radius:6px}
+ol.results li+li{border-top:1px solid var(--rule)}
+ol.results a{display:block;padding:.85rem 1.1rem;text-decoration:none;color:var(--ink)}
+ol.results a:hover{background:#F2F5F6}
+.rt{font-weight:600;font-size:1.05rem}
+.kind{display:inline-block;font-size:.8rem;border:1px solid currentColor;border-radius:3px;padding:0 .35rem;margin-right:.45rem;vertical-align:.12em;color:var(--slate)}
+.kind.s{color:var(--ribbon)}
+.rm{color:var(--slate);font-size:.92rem;margin-top:.15rem}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1rem 0 2rem}
+.pager span{color:var(--slate);font-size:.95rem}
+
+/* intro / about */
+.about{background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:1.4rem 1.5rem;margin:0 0 2rem}
+.about h2{font-size:1.35rem;margin:0 0 .6rem}
+.about p{max-width:40rem}
+.placeholder{border:2px dashed var(--brass);border-radius:6px;padding:1rem 1.1rem;background:#FFFDF6;color:#5a4a1e}
+
+/* reading view */
+article.item{background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:1.6rem 1.6rem 2rem;margin-bottom:2rem;position:relative}
+article.item .bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin-bottom:1.2rem}
+article.item h2{font-size:1.9rem;line-height:1.2;margin:0 0 .6rem;font-variation-settings:"opsz" 60;max-width:30ch}
+dl.meta{display:grid;grid-template-columns:max-content 1fr;gap:.15rem 1rem;margin:0 0 1.4rem;color:var(--slate);font-size:.98rem}
+dl.meta dt{font-weight:600;color:var(--ink)}
+dl.meta dd{margin:0}
+.body{max-width:38rem;font-size:1.05rem;line-height:1.75}
+.body h3{font-size:1.12rem;margin:1.6rem 0 .4rem}
+.body hr{border:0;border-top:1px solid var(--rule);margin:1.6rem 0}
+.credit-line{color:var(--slate);font-size:.9rem;margin-top:2rem;border-top:1px solid var(--rule);padding-top:.8rem}
+
+
+/* top nav */
+nav.top{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}
+nav.top a{border:1px solid var(--rule);border-radius:999px;padding:.3rem .95rem;text-decoration:none;color:var(--ink);background:#fff;font-size:.98rem}
+nav.top a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* audio sermons */
+.audio-intro{background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:1.25rem;margin-bottom:1.5rem}
+.audio-intro h2{font-size:1.5rem;margin:0 0 .3rem}
+.audio-intro p{margin:.2rem 0 .8rem;color:var(--slate)}
+#afilter{width:100%;font:inherit;font-size:1.1rem;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+.year{font-size:1.3rem;margin:1.6rem 0 .5rem;color:var(--ribbon)}
+ul.audio{list-style:none;margin:0;padding:0;background:var(--page);border:1px solid var(--rule);border-radius:6px}
+ul.audio li+li{border-top:1px solid var(--rule)}
+ul.audio button.row{display:flex;gap:1rem;align-items:baseline;width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:0;padding:.8rem 1.1rem;font-size:1.05rem}
+ul.audio button.row:hover{background:#F2F5F6}
+ul.audio button.row[aria-expanded=true]{background:#F2F5F6;font-weight:600}
+.adate{color:var(--slate);font-size:.92rem;min-width:4.2rem;flex:none}
+.player{padding:0 1.1rem 1rem}
+.player iframe{width:100%;height:360px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.soon{color:var(--slate);font-style:italic;margin:0}
+
+footer{color:var(--slate);font-size:.92rem;padding:1rem 0 3rem;border-top:1px solid var(--rule)}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:600px){
+  html{font-size:106.25%}
+  .mast h1{font-size:1.85rem;padding-right:2.2rem}
+  .ribbon{right:.9rem;height:4.2rem;width:1.3rem}
+  .qrow{flex-direction:column}
+  .player iframe{height:300px}
+  .adate{min-width:3.6rem}
+  article.item{padding:1.2rem 1.1rem 1.6rem}
+  article.item h2{font-size:1.5rem}
+  dl.meta{grid-template-columns:1fr}
+  dl.meta dd{margin-bottom:.4rem}
+}
+@media print{
+  body{background:#fff}
+  header.mast,.search,#results-area,.about,#audio-area,footer,.bar,.no-print{display:none!important}
+  article.item{border:0;padding:0;margin:0}
+  article.item h2{font-size:20pt}
+  .body{max-width:none;font-size:13pt;line-height:1.55}
+  dl.meta{font-size:11pt;color:#333}
+  .credit-line{font-size:10pt;color:#333}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="ribbon" aria-hidden="true"></div>
+    <h1><a href="#" id="home-link"></a></h1>
+    <p id="tagline"></p>
+    <nav class="top" aria-label="Sections">
+      <a href="#" id="nav-lib">Library</a>
+      <a href="#audio" id="nav-audio">Audio Sermons</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="search" id="search-form" role="search">
+      <label class="big" for="q">Search by subject, title, preacher, or Bible passage</label>
+      <div class="qrow">
+        <input id="q" type="search" autocomplete="off" placeholder="Try forgiveness, Spurgeon, or John 3">
+        <button type="submit">Search</button>
+      </div>
+      <p class="hint">Typing a passage like <em>Romans 8</em> or <em>1 Cor 13</em> finds sermons preached on that chapter.</p>
+      <fieldset class="kinds">
+        <legend>Show</legend>
+        <input type="radio" name="kind" id="k-b" value="b" checked><label for="k-b">Both</label>
+        <input type="radio" name="kind" id="k-i" value="i"><label for="k-i">Illustrations</label>
+        <input type="radio" name="kind" id="k-s" value="s"><label for="k-s">Sermons</label>
+      </fieldset>
+    </form>
+
+    <section id="results-area" aria-live="polite">
+      <p id="status"></p>
+      <ol class="results" id="results"></ol>
+      <nav class="pager hidden" id="pager" aria-label="Result pages">
+        <button type="button" class="quiet" id="prev">Previous</button>
+        <span id="pageinfo"></span>
+        <button type="button" class="quiet" id="next">Next</button>
+      </nav>
+    </section>
+
+    <section id="audio-area" class="hidden">
+      <div class="audio-intro">
+        <h2>Audio Sermons</h2>
+        <p>Sermons preached by Gene Kissinger, 2014–2016. Click a title to listen.</p>
+        <label class="sr" for="afilter">Filter sermons</label>
+        <input id="afilter" type="search" autocomplete="off" placeholder="Filter by title, e.g. joy, hymns, 2015">
+      </div>
+      <p id="acount" class="hint"></p>
+      <div id="alist"></div>
+    </section>
+
+    <article class="item hidden" id="item" tabindex="-1"></article>
+
+    <section class="about" id="about">
+      <h2>About this library</h2>
+      <!-- ===== GENE'S INTRODUCTION: replace this whole dashed box with your own words ===== -->
+      <div class="placeholder">
+        <p><strong>Placeholder for Gene's introduction.</strong> A word to pastors who never had formal training in preaching: how to use these illustrations and sermons well, and why this storehouse exists.</p>
+      </div>
+      <!-- ===== END OF GENE'S INTRODUCTION ===== -->
+      <p>The illustrations and sermons in this collection were gathered by Pastor David Holwick and made freely available to fellow preachers. This site simply makes them easier to search and print.</p>
+      <p id="counts"></p>
+    </section>
+  </main>
+
+  <footer>
+    Collection: Rev. David Holwick's Kerux Database. Each illustration and sermon remains credited to the author or preacher named with it.
+  </footer>
+</div>
+
+<script>
+/* ---- Change the site name here ---- */
+const SITE = {
+  title: "The Preacher's Storehouse",
+  tagline: "A searchable, printable library of sermon illustrations and sermons"
+};
+document.getElementById('home-link').textContent = SITE.title;
+document.getElementById('tagline').textContent = SITE.tagline;
+document.title = SITE.title + " · Sermon & Illustration Library";
+
+const PER_PAGE = 25;
+let META = null, IDX = {i:null, s:null}, loading = null;
+const shardCache = new Map();
+let results = [], page = 0, lastQuery = '';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function getJSON(url){ const r = await fetch(url); if(!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+
+async function loadMeta(){
+  if(!META){ META = await getJSON('data/meta.json');
+    $('counts').textContent = `The library holds ${META.counts.i.toLocaleString()} illustrations and ${META.counts.s.toLocaleString()} sermons.`; }
+  return META;
+}
+function loadIndex(){
+  if(loading) return loading;
+  $('status').textContent = 'Opening the library (the first search takes a few seconds)…';
+  loading = (async () => {
+    await loadMeta();
+    for(const k of ['i','s']){
+      const parts = await Promise.all(Array.from({length: META.parts[k]}, (_, p) => getJSON(`data/index-${k}${p}.json`)));
+      const arr = parts.flat();
+      arr.forEach((e, n) => {
+        e.id = n; e.kind = k;
+        e.h = [e.t, e.k, e.a, e.s, e.o].filter(Boolean).join(' \u0001 ').toLowerCase();
+        e.tl = (e.t || '').toLowerCase(); e.kl = (e.k || '').toLowerCase(); e.al = (e.a || '').toLowerCase();
+      });
+      IDX[k] = arr;
+    }
+  })();
+  return loading;
+}
+
+/* ---- Scripture parsing (mirrors the build script) ---- */
+const ORD = {'1':1,'2':2,'3':3,'i':1,'ii':2,'iii':3,'first':1,'second':2,'third':3,'1st':1,'2nd':2,'3rd':3};
+function bookOf(name){
+  let n = name.toLowerCase().replace(/\.$/,'').replace(/\s+/g,' ').trim();
+  const m = n.match(/^(?:([123])\s*\.?\s*|(i{1,3}|first|second|third|1st|2nd|3rd)(?:\s+|\.\s*))([a-z ]+)$/);
+  if(m){
+    const num = ORD[m[1] || m[2]]; const base = m[3].trim().replace(/\.$/,'');
+    const b = META.numbered[base]; if(b === undefined) return null;
+    if(b === 62) return num <= 3 ? 61 + num : null;
+    return num <= 2 ? b + num - 1 : null;
+  }
+  return META.names[n] ?? null;
+}
+function parseRef(q){
+  const m = q.trim().match(/^((?:[123]|i{1,3}|first|second|third)?\s*[a-z][a-z .]*?)\s*\.?\s*(\d+)?(?::\d+(?:\s*[-–]\s*\d+)?)?\s*$/i);
+  if(!m) return null;
+  const b = bookOf(m[1]); if(b === null) return null;
+  return {book: b, ch: m[2] ? parseInt(m[2]) : 0};
+}
+
+/* ---- Search ---- */
+function kindChoice(){ return document.querySelector('input[name=kind]:checked').value; }
+function runSearch(q){
+  const kinds = kindChoice() === 'b' ? ['s','i'] : [kindChoice()];
+  q = q.trim(); lastQuery = q;
+  const out = [];
+  const ref = parseRef(q);
+  if(ref && ref.ch){
+    const bookName = META.books[ref.book].toLowerCase();
+    const label = META.books[ref.book] + (ref.ch ? ' ' + ref.ch : '');
+    for(const k of kinds){
+      for(const e of IDX[k]){
+        let score = 0;
+        if(e.r) for(const [b, c1, c2] of e.r){
+          if(b !== ref.book) continue;
+          if(!ref.ch) score = Math.max(score, 3);
+          else if(c1 <= ref.ch && ref.ch <= c2) score = Math.max(score, c1 === c2 ? 5 : 4);
+          else if(c1 === 0) score = Math.max(score, 1);
+        }
+        if(!score && k === 'i' && ref.ch && e.h.includes(label.toLowerCase())) score = 2;
+        if(score) out.push([score, e]);
+      }
+    }
+    out.sort((a, b) => b[0] - a[0] || (a[1].t || '').localeCompare(b[1].t || ''));
+    return {list: out.map(x => x[1]), label: `passages in ${label}`};
+  }
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length) return {list: [], label: ''};
+  const phrase = q.toLowerCase();
+  for(const k of kinds){
+    for(const e of IDX[k]){
+      if(!terms.every(t => e.h.includes(t))) continue;
+      let s = 0;
+      if(e.tl.includes(phrase)) s += 8;
+      for(const t of terms){ if(e.tl.includes(t)) s += 3; if(e.kl.includes(t)) s += 2; if(e.al.includes(t)) s += 2; }
+      out.push([s, e]);
+    }
+  }
+  if(ref && !ref.ch){ /* a bare book name: also include sermons preached from that book */
+    const seen = new Set(out.map(x => x[1]));
+    for(const k of kinds) for(const e of IDX[k])
+      if(!seen.has(e) && e.r && e.r.some(r => r[0] === ref.book)) out.push([1, e]);
+  }
+  out.sort((a, b) => b[0] - a[0] || (a[1].t || '').localeCompare(b[1].t || ''));
+  return {list: out.map(x => x[1]), label: `“${q}”`};
+}
+
+function renderResults(){
+  const ol = $('results'); ol.innerHTML = '';
+  const total = results.length;
+  const start = page * PER_PAGE, slice = results.slice(start, start + PER_PAGE);
+  const frag = document.createDocumentFragment();
+  for(const e of slice){
+    const li = document.createElement('li');
+    const meta = [e.a, e.s, e.k].filter(Boolean).join('; ');
+    li.innerHTML = `<a href="#${e.kind}/${e.id}"><div class="rt"><span class="kind ${e.kind}">${e.kind === 's' ? 'Sermon' : 'Illustration'}</span>${esc(e.t || 'Untitled')}</div>${meta ? `<div class="rm">${esc(meta)}</div>` : ''}</a>`;
+    frag.appendChild(li);
+  }
+  ol.appendChild(frag);
+  ol.classList.toggle('hidden', !total);
+  const pages = Math.ceil(total / PER_PAGE);
+  $('pager').classList.toggle('hidden', pages <= 1);
+  $('pageinfo').textContent = `Page ${page + 1} of ${pages.toLocaleString()}`;
+  $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
+}
+
+async function doSearch(q, pg = 0){
+  await loadIndex();
+  const {list, label} = runSearch(q);
+  results = list; page = pg;
+  $('status').textContent = q.trim()
+    ? (list.length ? `${list.length.toLocaleString()} found for ${label}.` : `Nothing found for ${label}. Try fewer words, or a broader subject.`)
+    : '';
+  renderResults();
+}
+
+/* ---- Item view ---- */
+function renderBody(text){
+  const paras = text.split(/\n\s*\n/);
+  return paras.map(p => {
+    const t = p.trim();
+    if(!t) return '';
+    if(/^[-_=]{5,}$/.test(t)) return '<hr>';
+    if(/^#{1,3}\s/.test(t) && !t.includes('\n')) return `<h3>${esc(t.replace(/^#+\s*/, ''))}</h3>`;
+    return '<p>' + t.split('\n').map(l => /^[-_=]{5,}$/.test(l.trim()) ? '' : esc(l)).filter((l, i, a) => l || i < a.length - 1).join('<br>') + '</p>';
+  }).join('');
+}
+async function showItem(kind, id){
+  await loadIndex();
+  const e = IDX[kind] && IDX[kind][id];
+  const art = $('item');
+  if(!e){ art.innerHTML = '<p>That item could not be found. Use the search above to look for it.</p>'; return show(true); }
+  const [sh, pos] = e.x;
+  const key = kind + String(sh).padStart(4, '0');
+  if(!shardCache.has(key)) shardCache.set(key, getJSON(`data/text/${key}.json`));
+  art.innerHTML = '<p>Opening…</p>'; show(true);
+  let text;
+  try { text = (await shardCache.get(key))[pos]; }
+  catch(err){ shardCache.delete(key); art.innerHTML = '<p>This item did not load. Check your internet connection and try again.</p>'; return; }
+  const rows = kind === 's'
+    ? [['Preacher', e.a], ['Scripture', e.s], ['Key ideas', e.k], ['Church', e.o]]
+    : [['Author', e.a], ['Topics', e.k], ['Source', e.o]];
+  art.innerHTML = `
+    <div class="bar"><button type="button" class="quiet" id="back">Back to results</button>
+    <button type="button" id="print">Print this ${kind === 's' ? 'sermon' : 'illustration'}</button></div>
+    <h2>${esc(e.t || 'Untitled')}</h2>
+    <dl class="meta">${rows.filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+    <div class="body">${renderBody(text)}</div>
+    <p class="credit-line">From Rev. David Holwick's Kerux Database, via ${esc(SITE.title)}.</p>`;
+  $('back').onclick = () => { if(history.length > 1 && lastQuery) history.back(); else location.hash = ''; };
+  $('print').onclick = () => window.print();
+  document.title = (e.t || 'Untitled') + ' · ' + SITE.title;
+  art.focus({preventScroll: true}); window.scrollTo(0, 0);
+}
+function show(item){ setMode(item ? 'item' : 'lib'); }
+function setMode(mode){
+  $('item').classList.toggle('hidden', mode !== 'item');
+  $('search-form').classList.toggle('hidden', mode !== 'lib');
+  $('results-area').classList.toggle('hidden', mode !== 'lib');
+  $('about').classList.toggle('hidden', mode !== 'lib');
+  $('audio-area').classList.toggle('hidden', mode !== 'audio');
+  const cur = (el, on) => on ? el.setAttribute('aria-current','page') : el.removeAttribute('aria-current');
+  cur($('nav-lib'), mode !== 'audio'); cur($('nav-audio'), mode === 'audio');
+}
+
+
+/* ---- Audio sermons ---- */
+let AUDIO = null;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(d){ const [y,m,dd] = d.split('-'); return MON[parseInt(m)-1] + (dd ? ' ' + parseInt(dd) : ''); }
+function boxEmbed(u){
+  const m = String(u).match(/^https?:\/\/([a-z0-9.-]*box\.com)\/s\/([A-Za-z0-9]+)(\/file\/(\d+))?/);
+  if(!m) return null;
+  return `https://${m[1]}/embed/s/${m[2]}` + (m[4] ? `/file/${m[4]}` : '');
+}
+function renderAudio(){
+  const f = $('afilter').value.trim().toLowerCase();
+  const terms = f.split(/\s+/).filter(Boolean);
+  const list = AUDIO.filter(a => terms.every(t => (a.title + ' ' + a.date).toLowerCase().includes(t)));
+  $('acount').textContent = f ? `${list.length} of ${AUDIO.length} sermons` : `${AUDIO.length} sermons`;
+  const byYear = new Map();
+  for(const a of list){ const y = a.date.slice(0,4); if(!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(a); }
+  const host = $('alist'); host.innerHTML = '';
+  for(const [y, items] of [...byYear].sort((a,b) => b[0].localeCompare(a[0]))){
+    const h = document.createElement('h3'); h.className = 'year'; h.textContent = y; host.appendChild(h);
+    const ul = document.createElement('ul'); ul.className = 'audio';
+    for(const a of items){
+      const li = document.createElement('li');
+      li.innerHTML = `<button type="button" class="row" aria-expanded="false"><span class="adate">${esc(fmtDate(a.date))}</span><span>${esc(a.title)}</span></button>`;
+      li.querySelector('button').onclick = ev => toggleAudio(li, a, ev.currentTarget);
+      ul.appendChild(li);
+    }
+    host.appendChild(ul);
+  }
+}
+function toggleAudio(li, a, btn){
+  const open = li.querySelector('.player');
+  if(open){ open.remove(); btn.setAttribute('aria-expanded','false'); return; }
+  const div = document.createElement('div'); div.className = 'player';
+  const src = a.box && boxEmbed(a.box);
+  div.innerHTML = src
+    ? `<iframe src="${esc(src)}" title="Audio player: ${esc(a.title)}" allowfullscreen loading="lazy"></iframe>`
+    : '<p class="soon">Audio coming soon.</p>';
+  li.appendChild(div); btn.setAttribute('aria-expanded','true');
+}
+async function showAudio(){
+  setMode('audio');
+  document.title = 'Audio Sermons · ' + SITE.title;
+  if(!AUDIO){
+    $('acount').textContent = 'Loading…';
+    try { AUDIO = await getJSON('data/audio.json'); }
+    catch(err){ $('acount').textContent = 'The sermon list did not load. Check your internet connection and try again.'; return; }
+    $('afilter').addEventListener('input', renderAudio);
+  }
+  renderAudio();
+}
+
+/* ---- Routing: #i/123 or #s/45 opens an item; #q=...&k=...&p=... is a search ---- */
+async function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h === 'audio') return showAudio();
+  const m = h.match(/^([is])\/(\d+)$/);
+  if(m) return showItem(m[1], parseInt(m[2]));
+  show(false);
+  document.title = SITE.title + " · Sermon & Illustration Library";
+  const params = new URLSearchParams(h);
+  const q = params.get('q') || '';
+  const k = params.get('k'); if(k && $('k-' + k)) $('k-' + k).checked = true;
+  $('q').value = q;
+  if(q) await doSearch(q, parseInt(params.get('p') || '0'));
+  else { results = []; renderResults(); $('status').textContent = ''; }
+}
+function pushSearch(pg = 0){
+  const q = $('q').value.trim();
+  const target = q ? `#q=${encodeURIComponent(q)}&k=${kindChoice()}&p=${pg}` : '#';
+  if(location.hash === target || (!q && !location.hash)) route(); else location.hash = target;
+}
+$('search-form').addEventListener('submit', ev => { ev.preventDefault(); pushSearch(0); });
+document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', () => { if($('q').value.trim()) pushSearch(0); }));
+$('prev').onclick = () => { pushSearch(page - 1); window.scrollTo(0, 0); };
+$('next').onclick = () => { pushSearch(page + 1); window.scrollTo(0, 0); };
+$('q').addEventListener('focus', () => loadIndex().then(() => { if(!lastQuery) $('status').textContent = ''; }), {once: true});
+window.addEventListener('hashchange', route);
+loadMeta().catch(() => {});
+route();
+</script>
+</body>
+</html>
