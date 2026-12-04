@@ -102,6 +102,9 @@ footer a{color:var(--muted)}
   a{color:#000;text-decoration:none}
   .dev .print-src{display:block!important;margin-top:1.5em;font-size:9pt;color:#444}
 }
+.video{position:relative;padding-top:56.25%;margin:1rem 0 1.25rem;border-radius:8px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media print{.video{display:none!important}}
 </style>
 </head>
 <body>
@@ -112,6 +115,7 @@ footer a{color:var(--muted)}
     <p class="by">by Gene &amp; Norman Kissinger</p>
     <nav class="top" aria-label="Sections">
       <a href="#/" id="nav-home">Devotions</a>
+      <a href="#/videos" id="nav-videos">Videos</a>
       <a href="#/about" id="nav-about">About</a>
       <a href="../">The Preacher's Storehouse</a>
     </nav>
@@ -136,6 +140,7 @@ footer a{color:var(--muted)}
           <option value="">Everyone</option>
           <option value="Gene &amp; Norman">Gene &amp; Norman</option>
           <option value="classic">Classic writers (Spurgeon, Meyer, Simpson…)</option>
+          <option value="video">Devotions with video</option>
         </select>
       </div>
     </form>
@@ -153,6 +158,16 @@ footer a{color:var(--muted)}
   <section id="reader" class="hidden">
     <a class="back" href="#/" id="back">← Back to devotions</a>
     <article class="dev" id="dev" tabindex="-1"></article>
+  </section>
+
+  <section id="videos" class="hidden">
+    <div class="panel about">
+      <h2>Video Devotions</h2>
+      <p>Every video from the RTTBROS Kissinger YouTube channel, newest first. Use the list button in the top corner of the player to pick a video. New videos appear here on their own.</p>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUgGuqrDZ3ku7C78qrb4eOyQ" title="RTTBROS video devotions" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p><a href="https://www.youtube.com/@rttbroskissinger7769" target="_blank" rel="noopener">Open the RTTBROS channel on YouTube</a></p>
+      <p class="hint">Many written devotions below also have their video right at the top of the page. Look for ▶ Video in the list.</p>
+    </div>
   </section>
 
   <section id="about" class="hidden">
@@ -224,11 +239,11 @@ function refMatches(refs, r){
 function filtered(){
   return IDX.filter(it =>
     (!state.topic || it.l.includes(state.topic)) &&
-    (!state.who || (state.who === 'classic' ? CLASSIC.test(it.a) : !CLASSIC.test(it.a))) &&
+    (!state.who || (state.who === 'video' ? !!it.v : state.who === 'classic' ? CLASSIC.test(it.a) : !CLASSIC.test(it.a))) &&
     (!state.year || it.d.startsWith(state.year)));
 }
 function itemLi(it, hi){
-  const meta = [fmtDate(it.d), it.a, it.s.slice(0,3).join('; ')].filter(Boolean).join(' · ');
+  const meta = [fmtDate(it.d), it.a, it.s.slice(0,3).join('; '), it.v ? '▶ Video' : ''].filter(Boolean).join(' · ');
   let x = esc(it.snip || it.x);
   if(hi) hi.forEach(w => { if(w.length > 2) x = x.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig'), '<mark>$1</mark>'); });
   return `<li><a href="#/d/${it.id}"><div class="lt">${esc(it.t)}</div><div class="lm">${esc(meta)}</div><div class="lx">${x}…</div></a></li>`;
@@ -307,7 +322,7 @@ async function showDevotion(id){
     <p class="meta">${fmtDate(it.d)}${it.a ? ' · ' + esc(it.a) : ''}</p>
     <h2>${esc(it.t)}</h2>
     ${refs || labs ? `<div class="refs">${refs}${labs}</div>` : ''}
-    ${full.img ? `<img class="hero" src="${esc(full.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+    ${it.v ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(it.v)}" title="Video: ${esc(it.t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : (full.img ? `<img class="hero" src="${esc(full.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '')}
     <div class="body">${full.h}</div>
     <p class="print-src hidden">RTTBROS · Redeeming The Time Brothers · ${esc(full.u)}</p>
     <div class="tools">
@@ -325,9 +340,9 @@ async function showDevotion(id){
 
 /* ---- routing ---- */
 function show(sec){
-  ['home','reader','about'].forEach(s => $(s).classList.toggle('hidden', s !== sec));
-  $('nav-home').toggleAttribute('aria-current', sec !== 'about'); if(sec !== 'about') $('nav-home').setAttribute('aria-current','page');
-  $('nav-about').toggleAttribute('aria-current', sec === 'about'); if(sec === 'about') $('nav-about').setAttribute('aria-current','page');
+  ['home','reader','about','videos'].forEach(s => $(s).classList.toggle('hidden', s !== sec));
+  const cur = sec === 'about' ? 'nav-about' : sec === 'videos' ? 'nav-videos' : 'nav-home';
+  ['nav-home','nav-videos','nav-about'].forEach(n => { $(n).removeAttribute('aria-current'); if(n === cur) $(n).setAttribute('aria-current','page'); });
 }
 function syncControls(){
   $('q').value = state.q; $('topic').value = state.topic; $('who').value = state.who;
@@ -344,6 +359,7 @@ function go(){ const h = listHash(); if(location.hash !== h) location.hash = h; 
 async function route(){
   const h = decodeURIComponent(location.hash || '#/');
   if(h.startsWith('#/d/')){ show('reader'); $('back').href = lastList; return showDevotion(h.slice(4)); }
+  if(h.startsWith('#/videos')){ show('videos'); document.title = 'Videos · RTTBROS Devotions'; return; }
   if(h.startsWith('#/about')){ show('about'); document.title = 'About · RTTBROS Devotions'; return; }
   if(h.startsWith('#/s/')){ state = {q: h.slice(4), topic:'', who:'', year:'', page:0}; location.replace(listHash()); return; }
   if(h.startsWith('#/t/')){ state = {q:'', topic: h.slice(4), who:'', year:'', page:0}; location.replace(listHash()); return; }
