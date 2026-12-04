@@ -37,3 +37,8 @@ The illustrations and sermons in this collection were gathered by Pastor David H
 ## Publishing
 
 This folder is ready for GitHub Pages: in the repository's **Settings → Pages**, publish from the `main` branch, root folder.
+
+
+## RTTBROS Devotions (`/rttbros/`)
+
+An archive of the Redeeming The Time Brothers (RTTBROS) daily devotions by Gene and Norman Kissinger, 2020–2026, built from the public Blogger feed of rttbros1.blogspot.com. Only Gene and Norman's own writing and readings from public-domain classic writers (Spurgeon, Meyer, Simpson, Jowett and others) are included; devotions by modern, copyrighted writers are left out. Browse by year, filter by topic or writer, search titles, Scripture and full text, print any devotion. Rebuild the data with `tools/build_rttbros.py`.

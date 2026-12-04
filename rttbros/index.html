@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTTBROS Devotions · Redeeming The Time Brothers</title>
+<meta name="description" content="Daily devotions from Gene and Norman Kissinger, 2020–2026. Search by title, Scripture, or topic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1E2A44; --night2:#2B3A5C; --lamp:#D9A441; --lamp-soft:#F4E3BC;
+  --paper:#FFFDF8; --cream:#F6F1E7; --ink:#26221C; --muted:#6B6253; --rule:#E2D8C4;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:#8A5A12}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.wrap{max-width:50rem;margin:0 auto;padding:0 1.25rem}
+.hidden{display:none!important}
+
+/* masthead: a night sky with a lamp */
+header.mast{background:linear-gradient(180deg,var(--night),var(--night2));color:#fff;padding:2rem 0 1.3rem;position:relative;overflow:hidden}
+header.mast::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,164,65,.55),rgba(217,164,65,0) 65%)}
+.mast .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--lamp);margin:0}
+.mast h1{margin:.2rem 0 0;font-size:2.1rem;line-height:1.15;font-weight:700;max-width:24ch;position:relative;z-index:1}
+.mast h1 a{color:inherit;text-decoration:none}
+.mast .by{margin:.45rem 0 0;color:#D8DEEA;font-size:1rem}
+nav.top{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;position:relative;z-index:1}
+nav.top a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.25rem .9rem;font-size:.95rem}
+nav.top a[aria-current=page]{background:var(--lamp);border-color:var(--lamp);color:var(--night)}
+
+main{padding:1.4rem 0 3rem}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1.2rem 1.25rem}
+.search label.big{display:block;font-weight:600;margin-bottom:.4rem}
+.qrow{display:flex;gap:.6rem}
+#q{flex:1;min-width:0;font:inherit;font-size:1.12rem;padding:.6rem .8rem;border:2px solid var(--night);border-radius:5px;background:#fff;color:var(--ink)}
+button,.btn{font:inherit;font-size:1rem;cursor:pointer;border-radius:5px;padding:.55rem 1rem;border:2px solid var(--night);background:var(--night);color:#fff;text-decoration:none;display:inline-block}
+button.quiet,.btn.quiet{background:transparent;color:var(--night)}
+.hint{color:var(--muted);font-size:.9rem;margin:.5rem 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.filters label{font-size:.95rem;color:var(--muted)}
+select{font:inherit;font-size:1rem;padding:.4rem .5rem;border:1px solid var(--rule);border-radius:5px;background:#fff;color:var(--ink);max-width:100%}
+
+#status{color:var(--muted);margin:1.2rem 0 .5rem;min-height:1.5em}
+ol.list{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+ol.list li+li{border-top:1px solid var(--rule)}
+ol.list a{display:block;padding:.85rem 1.1rem;text-decoration:none;color:var(--ink)}
+ol.list a:hover{background:#FBF5E8}
+.lt{font-weight:600;font-size:1.06rem}
+.lm{color:var(--muted);font-size:.9rem;margin-top:.1rem}
+.lx{color:#4c463c;font-size:.93rem;margin-top:.25rem}
+mark{background:var(--lamp-soft);color:inherit;padding:0 .1em}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:1rem 0}
+.pager span{color:var(--muted);font-size:.95rem}
+
+/* browse by year */
+.years{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 .4rem}
+.years button{background:#fff;color:var(--night);border:1px solid var(--rule);border-radius:999px;padding:.25rem .9rem}
+.years button[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+h2.month{font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--night2)}
+
+/* reading view */
+article.dev{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1.6rem 1.6rem 2rem}
+.dev .meta{color:var(--muted);font-size:.95rem;margin:0}
+.dev h2{font-size:1.85rem;line-height:1.2;margin:.3rem 0 .5rem}
+.dev .refs{margin:.2rem 0 1rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{display:inline-block;background:var(--lamp-soft);color:#5b4210;border-radius:999px;padding:.05rem .65rem;font-size:.88rem;text-decoration:none}
+.dev .body{font-size:1.08rem;max-width:36rem}
+.dev .body p{margin:0 0 1em}
+.dev .body h3{font-size:1.15rem;margin:1.3em 0 .5em}
+.dev .body blockquote{margin:1em 0;padding:.2em 0 .2em 1em;border-left:4px solid var(--lamp);color:#3b362e}
+.dev img.hero{max-width:100%;height:auto;border-radius:6px;margin:0 0 1rem;display:block}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0}
+.prevnext{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.prevnext a{max-width:48%;text-decoration:none;color:var(--night);font-size:.95rem}
+.prevnext a span{display:block;color:var(--muted);font-size:.8rem}
+.back{display:inline-block;margin:0 0 .8rem;color:var(--night);text-decoration:none}
+.about p{max-width:38rem}
+footer{color:var(--muted);font-size:.85rem;padding:0 0 2rem}
+footer a{color:var(--muted)}
+
+@media (max-width:560px){
+  html{font-size:106%}
+  .mast h1{font-size:1.65rem}
+  article.dev{padding:1.1rem 1rem 1.4rem}
+  .dev h2{font-size:1.5rem}
+  .qrow{flex-direction:column}
+}
+@media print{
+  html{font-size:12pt}
+  body{background:#fff}
+  header.mast, #home, .back, .tools, .prevnext, footer, #about{display:none!important}
+  main{padding:0}
+  article.dev{border:0;padding:0}
+  .dev .body{max-width:none}
+  .chip{background:none;padding:0;border:0;color:#000}
+  a{color:#000;text-decoration:none}
+  .dev .print-src{display:block!important;margin-top:1.5em;font-size:9pt;color:#444}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">#Nightlight · #RTTBROS</p>
+    <h1><a href="#/">Redeeming The Time Brothers — RTTBROS Devotions</a></h1>
+    <p class="by">by Gene &amp; Norman Kissinger</p>
+    <nav class="top" aria-label="Sections">
+      <a href="#/" id="nav-home">Devotions</a>
+      <a href="#/about" id="nav-about">About</a>
+      <a href="../">The Preacher's Storehouse</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <section id="home">
+    <form class="panel search" id="sform" role="search">
+      <label class="big" for="q">Search the devotions</label>
+      <div class="qrow">
+        <input id="q" type="search" autocomplete="off" placeholder="Try anxiety, prayer, or Psalm 23">
+        <button type="submit">Search</button>
+      </div>
+      <p class="hint">Searches titles, Scripture references and the full text of every devotion.</p>
+      <div class="filters">
+        <label for="topic">Topic</label>
+        <select id="topic"><option value="">All topics</option></select>
+        <label for="who">Writer</label>
+        <select id="who">
+          <option value="">Everyone</option>
+          <option value="Gene &amp; Norman">Gene &amp; Norman</option>
+          <option value="classic">Classic writers (Spurgeon, Meyer, Simpson…)</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="years" id="years" role="group" aria-label="Browse by year"></div>
+    <p id="status" aria-live="polite"></p>
+    <div id="out"></div>
+    <nav class="pager hidden" id="pager" aria-label="Pages">
+      <button type="button" class="quiet" id="prev">← Newer</button>
+      <span id="pinfo"></span>
+      <button type="button" class="quiet" id="next">Older →</button>
+    </nav>
+  </section>
+
+  <section id="reader" class="hidden">
+    <a class="back" href="#/" id="back">← Back to devotions</a>
+    <article class="dev" id="dev" tabindex="-1"></article>
+  </section>
+
+  <section id="about" class="hidden">
+    <div class="panel about">
+      <h2>About</h2>
+      <p>Daily devotions from Gene and Norman Kissinger, 2020–2026.</p>
+      <p>Some devotions share readings from classic writers of the faith, such as C.H. Spurgeon, F.B. Meyer, A.B. Simpson and J.H. Jowett, whose works are in the public domain. Each devotion links back to the original post on the RTTBROS blog.</p>
+      <p><a href="https://rttbros1.blogspot.com/" target="_blank" rel="noopener">Visit the RTTBROS blog</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  RTTBROS · Redeeming The Time Brothers · <a href="https://rttbros1.blogspot.com/" target="_blank" rel="noopener">rttbros1.blogspot.com</a>
+</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PER = 25;
+let IDX = [], BYID = {}, ORDER = {}, YEARS = {}, LOADING = {};
+let state = {q:'', topic:'', who:'', year:'', page:0};
+let lastList = '#/';
+
+const CLASSIC = /Spurgeon|Meyer|Simpson|Jowett|Pierson|Stalker|Murray|Moody|Ryle|Henry|Morgan|Cowman|Streams|Taylor|Bounds|Miller|Maclaren/;
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = d => { const [y,m,dd] = d.split('-'); return `${MONTHS[+m-1]} ${+dd}, ${y}`; };
+
+async function loadYear(y){
+  if(YEARS[y]) return YEARS[y];
+  if(!LOADING[y]) LOADING[y] = fetch(`data/${y}.json`).then(r => r.json()).then(a => {
+    const m = {}; a.forEach(x => { m[x.id] = x; x.plain = x.h.replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').toLowerCase(); });
+    YEARS[y] = m; return m;
+  });
+  return LOADING[y];
+}
+
+/* ---- Scripture parsing for search ("Psalm 23", "1 Cor 13", "Rom 8:28") ---- */
+const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const ABBR = {gen:0,ex:1,exod:1,lev:2,num:3,deut:4,dt:4,josh:5,judg:6,sam:8,kgs:10,ki:10,chron:12,chr:12,neh:15,esth:16,ps:18,psa:18,psalm:18,prov:19,pro:19,pr:19,eccl:20,ecc:20,song:21,isa:22,jer:23,lam:24,ezek:25,eze:25,dan:26,hos:27,obad:30,mic:32,nah:33,hab:34,zeph:35,hag:36,zech:37,mal:38,matt:39,mt:39,mat:39,mk:40,lk:41,jn:42,rom:44,ro:44,cor:45,gal:47,eph:48,phil:49,php:49,col:50,thess:51,thes:51,tim:53,tit:55,phlm:56,heb:57,jas:58,pet:59,rev:65};
+function parseRef(q){
+  const m = q.trim().match(/^([123]|i{1,3})?\s*([a-z][a-z .]*?)\.?\s+(\d{1,3})(?:\s*:\s*(\d{1,3}))?\s*$/i);
+  if(!m) return null;
+  const num = m[1] ? ({i:'1',ii:'2',iii:'3'}[m[1].toLowerCase()] || m[1]) : '';
+  const b = m[2].toLowerCase().replace(/\./g,'').trim();
+  const cands = BOOKS.map((x, i) => [x.toLowerCase(), i]);
+  let idx = -1;
+  const full = (num ? num + ' ' : '') + b;
+  const exact = cands.find(([x]) => x === full || (b === 'psalm' && x === 'psalms'));
+  if(exact) idx = exact[1];
+  else if(ABBR[b] !== undefined) idx = ABBR[b];
+  else { const pre = cands.find(([x]) => x.replace(/^\d /,'').startsWith(b) && b.length >= 3); if(pre) idx = pre[1]; }
+  if(idx < 0) return null;
+  if(num){ const stem = BOOKS[idx].replace(/^\d /,''); const j = BOOKS.indexOf(num + ' ' + stem); if(j < 0) return null; idx = j; }
+  else if(/^\d/.test(BOOKS[idx])){ /* e.g. "Corinthians 13" -> assume 1 */ }
+  return {book: BOOKS[idx], ch: +m[3], v: m[4] ? +m[4] : null};
+}
+function refMatches(refs, r){
+  return refs.some(s => {
+    if(!s.startsWith(r.book + ' ')) return false;
+    const rest = s.slice(r.book.length + 1); const [c, vv] = rest.split(':');
+    if(+c !== r.ch) return false;
+    if(r.v == null || !vv) return true;
+    const [a, b] = vv.split('-').map(Number); return r.v >= a && r.v <= (b || a);
+  });
+}
+
+/* ---- list rendering ---- */
+function filtered(){
+  return IDX.filter(it =>
+    (!state.topic || it.l.includes(state.topic)) &&
+    (!state.who || (state.who === 'classic' ? CLASSIC.test(it.a) : !CLASSIC.test(it.a))) &&
+    (!state.year || it.d.startsWith(state.year)));
+}
+function itemLi(it, hi){
+  const meta = [fmtDate(it.d), it.a, it.s.slice(0,3).join('; ')].filter(Boolean).join(' · ');
+  let x = esc(it.snip || it.x);
+  if(hi) hi.forEach(w => { if(w.length > 2) x = x.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig'), '<mark>$1</mark>'); });
+  return `<li><a href="#/d/${it.id}"><div class="lt">${esc(it.t)}</div><div class="lm">${esc(meta)}</div><div class="lx">${x}…</div></a></li>`;
+}
+function renderList(items, label, hi){
+  const pages = Math.max(1, Math.ceil(items.length / PER));
+  state.page = Math.min(state.page, pages - 1);
+  const slice = items.slice(state.page * PER, state.page * PER + PER);
+  $('status').textContent = label;
+  if(!items.length){ $('out').innerHTML = ''; $('pager').classList.add('hidden'); return; }
+  let html = '', curMonth = '';
+  if(!state.q){
+    slice.forEach(it => {
+      const mk = it.d.slice(0,7);
+      if(mk !== curMonth){ if(html) html += '</ol>'; curMonth = mk; html += `<h2 class="month">${MONTHS[+mk.slice(5)-1]} ${mk.slice(0,4)}</h2><ol class="list">`; }
+      html += itemLi(it);
+    });
+    html += '</ol>';
+  } else {
+    html = '<ol class="list">' + slice.map(it => itemLi(it, hi)).join('') + '</ol>';
+  }
+  $('out').innerHTML = html;
+  $('pager').classList.toggle('hidden', pages < 2);
+  $('pinfo').textContent = `Page ${state.page + 1} of ${pages}`;
+  $('prev').disabled = state.page === 0; $('next').disabled = state.page >= pages - 1;
+}
+
+async function runSearch(){
+  const q = state.q.trim();
+  let items = filtered();
+  if(!q){
+    renderList(items, `${items.length.toLocaleString()} devotion${items.length === 1 ? '' : 's'}${state.year ? ' from ' + state.year : ''}${state.topic ? ' on ' + state.topic : ''}, newest first.`);
+    return;
+  }
+  const ref = parseRef(q);
+  if(ref){
+    items = items.filter(it => refMatches(it.s, ref)).map(it => ({...it, snip:null}));
+    // also full-text mention of the reference
+    renderList(items, `${items.length} devotion${items.length === 1 ? '' : 's'} on ${ref.book} ${ref.ch}${ref.v ? ':' + ref.v : ''}.`);
+    return;
+  }
+  const words = q.toLowerCase().replace(/["“”]/g,'').split(/\s+/).filter(Boolean);
+  const phrase = /^".+"$/.test(q.trim()) ? q.trim().slice(1,-1).toLowerCase() : null;
+  $('status').textContent = 'Searching all devotions…';
+  const years = [...new Set(items.map(it => it.d.slice(0,4)))];
+  await Promise.all(years.map(loadYear));
+  const scored = [];
+  for(const it of items){
+    const full = YEARS[it.d.slice(0,4)][it.id];
+    const hay = (it.t + ' ' + it.s.join(' ') + ' ' + it.l.join(' ')).toLowerCase();
+    const body = full ? full.plain : '';
+    const all = hay + ' ' + body;
+    const ok = phrase ? all.includes(phrase) : words.every(w => all.includes(w));
+    if(!ok) continue;
+    let score = 0; words.forEach(w => { if(it.t.toLowerCase().includes(w)) score += 5; if(hay.includes(w)) score += 2; });
+    // snippet around first hit
+    let snip = it.x, w0 = phrase || words.find(w => body.includes(w));
+    if(w0){ const i = body.indexOf(w0); if(i > -1){ const raw = full.h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '); const j = raw.toLowerCase().indexOf(w0); if(j > -1) snip = (j > 80 ? '…' : '') + raw.slice(Math.max(0, j - 80), j + 140); } }
+    scored.push({...it, snip, score});
+  }
+  scored.sort((a, b) => b.score - a.score || b.d.localeCompare(a.d));
+  renderList(scored, `${scored.length.toLocaleString()} devotion${scored.length === 1 ? '' : 's'} found for “${q}”.`, phrase ? [phrase] : words);
+}
+
+/* ---- reading view ---- */
+async function showDevotion(id){
+  const it = BYID[id];
+  if(!it){ location.hash = '#/'; return; }
+  const y = await loadYear(it.d.slice(0,4)); const full = y[id];
+  const n = ORDER[id];
+  const newer = IDX[n - 1], older = IDX[n + 1];
+  const refs = it.s.map(s => `<a class="chip" href="#/s/${encodeURIComponent(s.replace(/:.*/,''))}">${esc(s)}</a>`).join('');
+  const labs = it.l.map(l => `<a class="chip" href="#/t/${encodeURIComponent(l)}">${esc(l)}</a>`).join('');
+  const media = (full.m || []).map(u => `<a class="btn quiet" href="${esc(u)}" target="_blank" rel="noopener">${/spotify|anchor/.test(u) ? 'Listen' : 'Watch'} ▸</a>`).join('');
+  $('dev').innerHTML = `
+    <p class="meta">${fmtDate(it.d)}${it.a ? ' · ' + esc(it.a) : ''}</p>
+    <h2>${esc(it.t)}</h2>
+    ${refs || labs ? `<div class="refs">${refs}${labs}</div>` : ''}
+    ${full.img ? `<img class="hero" src="${esc(full.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+    <div class="body">${full.h}</div>
+    <p class="print-src hidden">RTTBROS · Redeeming The Time Brothers · ${esc(full.u)}</p>
+    <div class="tools">
+      <button type="button" onclick="window.print()">Print this devotion</button>
+      ${media}
+      <a class="btn quiet" href="${esc(full.u)}" target="_blank" rel="noopener">Original blog post</a>
+    </div>
+    <nav class="prevnext" aria-label="More devotions">
+      ${newer ? `<a href="#/d/${newer.id}"><span>← Newer</span>${esc(newer.t)}</a>` : '<span></span>'}
+      ${older ? `<a href="#/d/${older.id}" style="text-align:right"><span>Older →</span>${esc(older.t)}</a>` : '<span></span>'}
+    </nav>`;
+  document.title = `${it.t} · RTTBROS Devotions`;
+  window.scrollTo(0, 0); $('dev').focus({preventScroll:true});
+}
+
+/* ---- routing ---- */
+function show(sec){
+  ['home','reader','about'].forEach(s => $(s).classList.toggle('hidden', s !== sec));
+  $('nav-home').toggleAttribute('aria-current', sec !== 'about'); if(sec !== 'about') $('nav-home').setAttribute('aria-current','page');
+  $('nav-about').toggleAttribute('aria-current', sec === 'about'); if(sec === 'about') $('nav-about').setAttribute('aria-current','page');
+}
+function syncControls(){
+  $('q').value = state.q; $('topic').value = state.topic; $('who').value = state.who;
+  [...$('years').children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.y === state.year)));
+}
+function listHash(){
+  const p = new URLSearchParams();
+  if(state.q) p.set('q', state.q); if(state.topic) p.set('t', state.topic); if(state.who) p.set('w', state.who);
+  if(state.year) p.set('y', state.year); if(state.page) p.set('p', state.page);
+  const s = p.toString(); return '#/' + (s ? '?' + s : '');
+}
+function go(){ const h = listHash(); if(location.hash !== h) location.hash = h; else route(); }
+
+async function route(){
+  const h = decodeURIComponent(location.hash || '#/');
+  if(h.startsWith('#/d/')){ show('reader'); $('back').href = lastList; return showDevotion(h.slice(4)); }
+  if(h.startsWith('#/about')){ show('about'); document.title = 'About · RTTBROS Devotions'; return; }
+  if(h.startsWith('#/s/')){ state = {q: h.slice(4), topic:'', who:'', year:'', page:0}; location.replace(listHash()); return; }
+  if(h.startsWith('#/t/')){ state = {q:'', topic: h.slice(4), who:'', year:'', page:0}; location.replace(listHash()); return; }
+  const p = new URLSearchParams((location.hash.split('?')[1]) || '');
+  state = {q: p.get('q') || '', topic: p.get('t') || '', who: p.get('w') || '', year: p.get('y') || '', page: +(p.get('p') || 0)};
+  lastList = location.hash || '#/';
+  show('home'); syncControls(); document.title = 'RTTBROS Devotions · Redeeming The Time Brothers';
+  await runSearch();
+}
+
+$('sform').onsubmit = e => { e.preventDefault(); state.q = $('q').value.trim(); state.page = 0; go(); };
+$('topic').onchange = () => { state.topic = $('topic').value; state.page = 0; go(); };
+$('who').onchange = () => { state.who = $('who').value; state.page = 0; go(); };
+$('prev').onclick = () => { state.page--; go(); window.scrollTo(0, $('status').offsetTop - 20); };
+$('next').onclick = () => { state.page++; go(); window.scrollTo(0, $('status').offsetTop - 20); };
+
+fetch('data/index.json').then(r => r.json()).then(d => {
+  IDX = d.items.sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id));
+  IDX.forEach((it, i) => { BYID[it.id] = it; ORDER[it.id] = i; });
+  $('topic').innerHTML += d.labels.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+  const ys = [...new Set(IDX.map(it => it.d.slice(0,4)))];
+  $('years').innerHTML = `<button type="button" data-y="">All years</button>` + ys.map(y => `<button type="button" data-y="${y}">${y}</button>`).join('');
+  [...$('years').children].forEach(b => b.onclick = () => { state.year = b.dataset.y; state.page = 0; go(); });
+  window.addEventListener('hashchange', route);
+  route();
+}).catch(() => { $('status').textContent = 'Sorry, the devotions could not be loaded. Please refresh the page.'; });
+</script>
+</body>
+</html>
