@@ -4,8 +4,14 @@ A free, searchable, printable library of sermon illustrations and sermons gather
 
 ## What it does
 
-- Search by subject, title, preacher or author, or Bible passage (for example *forgiveness*, *Spurgeon*, *John 3*, *1 Cor 13*).
+- Search **Everything** (subject, title, preacher, passage), or narrow to one kind of search:
+  - **Words in the text**: every item whose full text contains all of your words (common small words are skipped).
+  - **Bible passage**: a chapter like *John 3* or a whole book like *Ruth*.
+  - **Topic**: only the topics and key ideas listed with each item.
+  - **Preacher or author**: only the name.
 - Choose Illustrations, Sermons, or Both.
+- **Series**: browse whole sermon series, either the ones a preacher labeled (*part 3*, *sermon 2 of 10*) or ones found automatically (three or more sermons by the same preacher working through one book). Filter by book of the Bible or subject.
+- **Clip Basket**: add items as you read, then *Copy all* to paste their full text into a document or email. The basket is kept in your own browser.
 - Open any item to read it in full, and print just that item with the **Print** button.
 - Every page can be linked to and shared.
 
@@ -15,12 +21,14 @@ The library holds 37,493 illustrations and 27,301 sermons.
 
 - `index.html` is the whole website: one page, no special software needed.
 - `data/` holds the collection. The `index-*.json` files are the search catalog; `data/text/` holds the full text in small pieces, so only what a reader opens gets downloaded.
-- `tools/parse.py` rebuilt `data/` from the original Kerux export files. It only needs running again if the source files change.
+- `data/words/` is the full-text word index (split into 128 small files so a search only downloads what it needs); `data/words.json` describes it.
+- `data/series.json` lists the sermon series.
+- `tools/parse.py` rebuilt the catalog and text from the original Kerux export files, and `tools/build_search.py` builds the word index and series. They only need running again if the source files change.
 
 ## Changing things
 
 - **Site name:** near the top of the script in `index.html`, edit `SITE.title` and `SITE.tagline`.
-- **Gene's introduction:** in `index.html`, replace the dashed placeholder box between the `GENE'S INTRODUCTION` comments.
+- **Gene's introduction:** in `index.html`, between the `GENE'S INTRODUCTION` comments.
 
 ## Credit
 

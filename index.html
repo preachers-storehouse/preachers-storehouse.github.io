@@ -98,6 +98,37 @@ ul.audio button.row[aria-expanded=true]{background:#F2F5F6;font-weight:600}
 .player iframe{width:100%;height:360px;border:1px solid var(--rule);border-radius:4px;background:#fff}
 .soon{color:var(--slate);font-style:italic;margin:0}
 
+/* search modes */
+.modes legend{min-width:4.6rem}
+.kinds+.kinds{margin-top:.6rem}
+
+/* basket button + panel */
+nav.top .basket-btn{margin-left:auto;font-size:.98rem;padding:.3rem .95rem;border-radius:999px;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+nav.top .basket-btn.has{background:var(--brass);border-color:var(--brass);color:#fff}
+.basket{position:fixed;top:0;right:0;bottom:0;width:min(30rem,100%);background:var(--page);border-left:2px solid var(--ink);box-shadow:-8px 0 24px rgba(0,0,0,.12);z-index:20;display:flex;flex-direction:column}
+.basket header{padding:1rem 1.1rem;border-bottom:1px solid var(--rule)}
+.basket h2{margin:0 0 .6rem;font-size:1.35rem}
+.basket .acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.basket ol{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.basket li{padding:.75rem 1.1rem;border-bottom:1px solid var(--rule);display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between}
+.basket li a{color:var(--ink);font-weight:600;text-decoration:none}
+.basket li .rm{font-weight:400}
+.basket li button{font-size:.9rem;padding:.3rem .7rem;flex:none}
+.basket .empty{padding:1rem 1.1rem;color:var(--slate)}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7rem 1.1rem;border-radius:6px;z-index:30;max-width:90vw;font-size:1rem}
+button.added{background:var(--brass);border-color:var(--brass)}
+
+/* series */
+.srow{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.9rem}
+.srow label{display:flex;flex-direction:column;font-weight:600;font-size:.95rem;flex:1;min-width:13rem}
+.srow select,.srow input{font:inherit;font-size:1.05rem;padding:.5rem .6rem;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);margin-top:.25rem;font-weight:400}
+.badge{display:inline-block;font-size:.78rem;border:1px solid var(--brass);color:#7a5d1e;border-radius:3px;padding:0 .35rem;margin-left:.45rem;vertical-align:.12em}
+.sdetail{background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:1.3rem 1.4rem 1.6rem;margin-bottom:2rem}
+.sdetail h2{font-size:1.6rem;margin:.6rem 0 .2rem;line-height:1.25}
+.sdetail .bar{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+.sdetail ol{margin:1rem 0 0;padding-left:1.6rem}
+.sdetail ol li{margin:.35rem 0}
+
 footer{color:var(--slate);font-size:.92rem;padding:1rem 0 3rem;border-top:1px solid var(--rule)}
 .hidden{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -116,7 +147,7 @@ footer{color:var(--slate);font-size:.92rem;padding:1rem 0 3rem;border-top:1px so
 }
 @media print{
   body{background:#fff}
-  header.mast,.search,#results-area,.about,#audio-area,footer,.bar,.no-print{display:none!important}
+  header.mast,.search,#results-area,.about,#audio-area,#series-area,.basket,.toast,footer,.bar,.no-print{display:none!important}
   article.item{border:0;padding:0;margin:0}
   article.item h2{font-size:20pt}
   .body{max-width:none;font-size:13pt;line-height:1.55}
@@ -134,18 +165,28 @@ footer{color:var(--slate);font-size:.92rem;padding:1rem 0 3rem;border-top:1px so
     <p id="tagline"></p>
     <nav class="top" aria-label="Sections">
       <a href="#" id="nav-lib">Library</a>
+      <a href="#series" id="nav-series">Series</a>
       <a href="#audio" id="nav-audio">Audio Sermons</a>
+      <button type="button" class="basket-btn" id="basket-btn" aria-controls="basket">Basket (<span id="bcount">0</span>)</button>
     </nav>
   </header>
 
   <main>
     <form class="search" id="search-form" role="search">
-      <label class="big" for="q">Search by subject, title, preacher, or Bible passage</label>
+      <label class="big" for="q" id="qlabel">Search by subject, title, preacher, or Bible passage</label>
       <div class="qrow">
         <input id="q" type="search" autocomplete="off" placeholder="Try forgiveness, Spurgeon, or John 3">
         <button type="submit">Search</button>
       </div>
-      <p class="hint">Typing a passage like <em>Romans 8</em> or <em>1 Cor 13</em> finds sermons preached on that chapter.</p>
+      <p class="hint" id="qhint">Typing a passage like <em>Romans 8</em> or <em>1 Cor 13</em> finds sermons preached on that chapter.</p>
+      <fieldset class="kinds modes">
+        <legend>Search in</legend>
+        <input type="radio" name="mode" id="m-all" value="all" checked><label for="m-all">Everything</label>
+        <input type="radio" name="mode" id="m-word" value="word"><label for="m-word">Words in the text</label>
+        <input type="radio" name="mode" id="m-ref" value="ref"><label for="m-ref">Bible passage</label>
+        <input type="radio" name="mode" id="m-topic" value="topic"><label for="m-topic">Topic</label>
+        <input type="radio" name="mode" id="m-who" value="who"><label for="m-who">Preacher or author</label>
+      </fieldset>
       <fieldset class="kinds">
         <legend>Show</legend>
         <input type="radio" name="kind" id="k-b" value="b" checked><label for="k-b">Both</label>
@@ -175,6 +216,26 @@ footer{color:var(--slate);font-size:.92rem;padding:1rem 0 3rem;border-top:1px so
       <div id="alist"></div>
     </section>
 
+    <section id="series-area" class="hidden">
+      <div class="search" id="series-filters">
+        <h2 style="margin:0 0 .2rem;font-size:1.5rem">Sermon series</h2>
+        <p class="hint" style="margin-top:0">Browse whole series instead of single sermons. Pick a book of the Bible or type a subject to narrow the list.</p>
+        <fieldset class="kinds">
+          <legend>Show</legend>
+          <input type="radio" name="skind" id="sk-e" value="e" checked><label for="sk-e">Series the preacher named</label>
+          <input type="radio" name="skind" id="sk-i" value="i"><label for="sk-i">One preacher through a book</label>
+        </fieldset>
+        <div class="srow">
+          <label for="sbook">Book of the Bible<select id="sbook"><option value="">All books</option></select></label>
+          <label for="ssubj">Subject<input id="ssubj" type="search" autocomplete="off" placeholder="e.g. marriage, grief, prayer"></label>
+        </div>
+        <p class="hint" id="skhint"></p>
+      </div>
+      <p id="sstatus" class="hint"></p>
+      <ol class="results" id="slist"></ol>
+      <div class="sdetail hidden" id="sdetail"></div>
+    </section>
+
     <article class="item hidden" id="item" tabindex="-1"></article>
 
     <section class="about" id="about">
@@ -200,6 +261,20 @@ footer{color:var(--slate);font-size:.92rem;padding:1rem 0 3rem;border-top:1px so
     Collection: Rev. David Holwick's Kerux Database. Each illustration and sermon remains credited to the author or preacher named with it.
   </footer>
 </div>
+
+<aside class="basket hidden" id="basket" aria-label="Clip basket">
+  <header>
+    <h2>Clip Basket</h2>
+    <div class="acts">
+      <button type="button" id="bcopy">Copy all</button>
+      <button type="button" class="quiet" id="bclear">Clear</button>
+      <button type="button" class="quiet" id="bclose">Close</button>
+    </div>
+    <p class="hint">Copy all puts every item's full text on your clipboard, ready to paste into a document or email.</p>
+  </header>
+  <ol id="blist"></ol>
+</aside>
+<div class="toast hidden" id="toast" role="status"></div>
 
 <script>
 /* ---- Change the site name here ---- */
@@ -265,11 +340,125 @@ function parseRef(q){
   return {book: b, ch: m[2] ? parseInt(m[2]) : 0};
 }
 
+/* ---- Full-text word index (built by tools/build_search.py) ---- */
+let WORDS = null;
+const bucketCache = new Map();
+async function loadWords(){
+  if(!WORDS){ WORDS = await getJSON('data/words.json'); WORDS.stopset = new Set(WORDS.stop); }
+  return WORDS;
+}
+function normText(s){ return s.toLowerCase().replace(/[‘’]/g, "'").normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function stemWord(t){
+  if(t.endsWith("'s")) t = t.slice(0, -2);
+  t = t.replace(/'/g, '');
+  if(t.length > 3 && t.endsWith('s') && !/(ss|us|is)$/.test(t)) t = t.slice(0, -1);
+  return t;
+}
+function wordTerms(q){
+  const out = [];
+  for(const m of normText(q).matchAll(/[a-z0-9]+(?:'[a-z]+)*/g)){
+    const t = stemWord(m[0]);
+    if(t.length < 2 || t.length > 24 || WORDS.stopset.has(t)) continue;
+    if(/^\d+$/.test(t) && t.length > 4) continue;
+    if(!out.includes(t)) out.push(t);
+  }
+  return out;
+}
+function fnv(t){ let h = 0x811c9dc5; for(let i = 0; i < t.length; i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; }
+async function postings(t){
+  const b = fnv(t) % WORDS.nb;
+  const key = String(b).padStart(4, '0');
+  if(!bucketCache.has(key)) bucketCache.set(key, getJSON(`data/words/${key}.json`));
+  let bucket;
+  try { bucket = await bucketCache.get(key); } catch(err){ bucketCache.delete(key); throw err; }
+  const s = bucket[t]; if(!s) return [];
+  const out = []; let cur = 0;
+  for(const d of s.split(',')){ cur += parseInt(d, 36); out.push(cur); }
+  return out;
+}
+function entryOf(g){ return g < WORDS.ns ? IDX.s[g] : IDX.i[g - WORDS.ns]; }
+async function wordSearch(q, kinds){
+  await loadWords();
+  const terms = wordTerms(q);
+  if(!terms.length) return {list: [], label: `“${q}”`, note: 'Those words are too common to search on. Add a more specific word.'};
+  const lists = await Promise.all(terms.map(postings));
+  lists.sort((a, b) => a.length - b.length);
+  let hits = lists[0];
+  for(const l of lists.slice(1)){ const set = new Set(l); hits = hits.filter(g => set.has(g)); if(!hits.length) break; }
+  const phrases = [...q.matchAll(/["“”]([^"“”]+)["“”]/g)].map(m => normText(m[1]).trim()).filter(Boolean);
+  const out = [];
+  for(const g of hits){
+    const e = entryOf(g);
+    if(!kinds.includes(e.kind)) continue;
+    let s = 0;
+    for(const t of terms){ if(e.tl.includes(t)) s += 3; if(e.kl.includes(t)) s += 2; }
+    for(const p of phrases) if(e.h.includes(p)) s += 6;
+    out.push([s, e]);
+  }
+  out.sort((a, b) => b[0] - a[0] || (a[1].kind === b[1].kind ? 0 : a[1].kind === 's' ? -1 : 1));
+  return {list: out.map(x => x[1]), label: `text containing ${terms.map(t => '“' + t + '”').join(' and ')}`};
+}
+
 /* ---- Search ---- */
+function byTitle(x, y){ return (!x.t) - (!y.t) || (x.t || '').localeCompare(y.t || ''); }
 function kindChoice(){ return document.querySelector('input[name=kind]:checked').value; }
-function runSearch(q){
+function modeChoice(){ return document.querySelector('input[name=mode]:checked').value; }
+const MODE_TEXT = {
+  all:   ['Search by subject, title, preacher, or Bible passage', 'Try forgiveness, Spurgeon, or John 3', 'Typing a passage like <em>Romans 8</em> or <em>1 Cor 13</em> finds sermons preached on that chapter.'],
+  word:  ['Search the full text of every sermon and illustration', 'Try prodigal, or a phrase like "amazing grace"', 'Finds every item whose text contains all of your words. Small common words like <em>the</em> and <em>and</em> are skipped.'],
+  ref:   ['Search by Bible passage', 'Try John 3, Romans 8, or Psalms', 'Type a book and chapter (<em>1 Cor 13</em>), or just a book (<em>Ruth</em>).'],
+  topic: ['Search by topic', 'Try forgiveness, marriage, or grief', 'Looks only at the topics and key ideas listed with each item.'],
+  who:   ['Search by preacher or author', 'Try Spurgeon, MacArthur, or Tozer', 'Looks only at the preacher or author name.']
+};
+function updateModeText(){
+  const [label, ph, hint] = MODE_TEXT[modeChoice()];
+  $('qlabel').textContent = label; $('q').placeholder = ph; $('qhint').innerHTML = hint;
+}
+function refSearch(ref, kinds){
+  const out = [];
+  const label = META.books[ref.book] + (ref.ch ? ' ' + ref.ch : '');
+  for(const k of kinds){
+    for(const e of IDX[k]){
+      let score = 0;
+      if(e.r) for(const [b, c1, c2] of e.r){
+        if(b !== ref.book) continue;
+        if(!ref.ch) score = Math.max(score, c1 === 0 ? 4 : 3);
+        else if(c1 <= ref.ch && ref.ch <= c2) score = Math.max(score, c1 === c2 ? 5 : 4);
+        else if(c1 === 0) score = Math.max(score, 1);
+      }
+      if(!score && k === 'i' && ref.ch && e.h.includes(label.toLowerCase())) score = 2;
+      if(score) out.push([score, e]);
+    }
+  }
+  out.sort((a, b) => b[0] - a[0] || byTitle(a[1], b[1]));
+  return {list: out.map(x => x[1]), label: `passages in ${label}`};
+}
+function fieldSearch(q, kinds, field, what){
+  const terms = q.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  const whole = q.toLowerCase().trim();
+  const out = [];
+  for(const k of kinds) for(const e of IDX[k]){
+    const v = e[field]; if(!v || !terms.every(t => v.includes(t))) continue;
+    let s = 0;
+    if(field === 'kl' && v.split(/\s*[,;]\s*/).includes(whole)) s += 5;
+    if(v.includes(whole)) s += 2;
+    out.push([s, e]);
+  }
+  out.sort((a, b) => b[0] - a[0] || byTitle(a[1], b[1]));
+  return {list: out.map(x => x[1]), label: `${what} “${q}”`};
+}
+async function runSearch(q){
   const kinds = kindChoice() === 'b' ? ['s','i'] : [kindChoice()];
   q = q.trim(); lastQuery = q;
+  const mode = modeChoice();
+  if(mode === 'word') return wordSearch(q, kinds);
+  if(mode === 'topic') return fieldSearch(q, kinds, 'kl', 'topic');
+  if(mode === 'who') return fieldSearch(q, kinds, 'al', 'preacher or author');
+  if(mode === 'ref'){
+    const ref = parseRef(q);
+    if(!ref) return {list: [], label: `“${q}”`, note: 'That doesn’t look like a Bible passage. Try something like John 3, 1 Cor 13, or Psalms.'};
+    return refSearch(ref, kinds);
+  }
   const out = [];
   const ref = parseRef(q);
   if(ref && ref.ch){
@@ -288,7 +477,7 @@ function runSearch(q){
         if(score) out.push([score, e]);
       }
     }
-    out.sort((a, b) => b[0] - a[0] || (a[1].t || '').localeCompare(b[1].t || ''));
+    out.sort((a, b) => b[0] - a[0] || byTitle(a[1], b[1]));
     return {list: out.map(x => x[1]), label: `passages in ${label}`};
   }
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -308,7 +497,7 @@ function runSearch(q){
     for(const k of kinds) for(const e of IDX[k])
       if(!seen.has(e) && e.r && e.r.some(r => r[0] === ref.book)) out.push([1, e]);
   }
-  out.sort((a, b) => b[0] - a[0] || (a[1].t || '').localeCompare(b[1].t || ''));
+  out.sort((a, b) => b[0] - a[0] || byTitle(a[1], b[1]));
   return {list: out.map(x => x[1]), label: `“${q}”`};
 }
 
@@ -333,10 +522,14 @@ function renderResults(){
 
 async function doSearch(q, pg = 0){
   await loadIndex();
-  const {list, label} = runSearch(q);
+  if(modeChoice() === 'word') $('status').textContent = 'Searching the full text…';
+  let r;
+  try { r = await runSearch(q); }
+  catch(err){ $('status').textContent = 'The search did not finish. Check your internet connection and try again.'; return; }
+  const {list, label, note} = r;
   results = list; page = pg;
   $('status').textContent = q.trim()
-    ? (list.length ? `${list.length.toLocaleString()} found for ${label}.` : `Nothing found for ${label}. Try fewer words, or a broader subject.`)
+    ? (note || (list.length ? `${list.length.toLocaleString()} found for ${label}.` : `Nothing found for ${label}. Try fewer words, or a broader subject.`))
     : '';
   renderResults();
 }
@@ -352,30 +545,45 @@ function renderBody(text){
     return '<p>' + t.split('\n').map(l => /^[-_=]{5,}$/.test(l.trim()) ? '' : esc(l)).filter((l, i, a) => l || i < a.length - 1).join('<br>') + '</p>';
   }).join('');
 }
+async function getText(kind, id){
+  const e = IDX[kind][id];
+  const [sh, pos] = e.x;
+  const key = kind + String(sh).padStart(4, '0');
+  if(!shardCache.has(key)) shardCache.set(key, getJSON(`data/text/${key}.json`));
+  try { return (await shardCache.get(key))[pos]; }
+  catch(err){ shardCache.delete(key); throw err; }
+}
+function metaLine(e){ return [e.a, e.s, e.k].filter(Boolean).join('; '); }
+let cameFrom = '';
 async function showItem(kind, id){
   await loadIndex();
   const e = IDX[kind] && IDX[kind][id];
   const art = $('item');
   if(!e){ art.innerHTML = '<p>That item could not be found. Use the search above to look for it.</p>'; return show(true); }
-  const [sh, pos] = e.x;
-  const key = kind + String(sh).padStart(4, '0');
-  if(!shardCache.has(key)) shardCache.set(key, getJSON(`data/text/${key}.json`));
   art.innerHTML = '<p>Opening…</p>'; show(true);
   let text;
-  try { text = (await shardCache.get(key))[pos]; }
-  catch(err){ shardCache.delete(key); art.innerHTML = '<p>This item did not load. Check your internet connection and try again.</p>'; return; }
+  try { text = await getText(kind, id); }
+  catch(err){ art.innerHTML = '<p>This item did not load. Check your internet connection and try again.</p>'; return; }
   const rows = kind === 's'
     ? [['Preacher', e.a], ['Scripture', e.s], ['Key ideas', e.k], ['Church', e.o]]
     : [['Author', e.a], ['Topics', e.k], ['Source', e.o]];
+  const inB = basketHas(kind, id);
   art.innerHTML = `
-    <div class="bar"><button type="button" class="quiet" id="back">Back to results</button>
-    <button type="button" id="print">Print this ${kind === 's' ? 'sermon' : 'illustration'}</button></div>
+    <div class="bar"><button type="button" class="quiet" id="back">${cameFrom === 'series' ? 'Back to the series' : 'Back to results'}</button>
+    <span style="display:flex;gap:.6rem;flex-wrap:wrap">
+    <button type="button" class="quiet${inB ? ' added' : ''}" id="addb">${inB ? 'In your basket' : 'Add to basket'}</button>
+    <button type="button" id="print">Print this ${kind === 's' ? 'sermon' : 'illustration'}</button></span></div>
     <h2>${esc(e.t || 'Untitled')}</h2>
     <dl class="meta">${rows.filter(r => r[1]).map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
     <div class="body">${renderBody(text)}</div>
     <p class="credit-line">From Rev. David Holwick's Kerux Database, via ${esc(SITE.title)}.</p>`;
-  $('back').onclick = () => { if(history.length > 1 && lastQuery) history.back(); else location.hash = ''; };
+  $('back').onclick = () => { if(history.length > 1 && (lastQuery || cameFrom)) history.back(); else location.hash = ''; };
   $('print').onclick = () => window.print();
+  $('addb').onclick = ev => {
+    if(basketHas(kind, id)) return toggleBasket(true);
+    addToBasket(kind, id);
+    ev.currentTarget.textContent = 'In your basket'; ev.currentTarget.classList.add('added');
+  };
   document.title = (e.t || 'Untitled') + ' · ' + SITE.title;
   art.focus({preventScroll: true}); window.scrollTo(0, 0);
 }
@@ -386,9 +594,164 @@ function setMode(mode){
   $('results-area').classList.toggle('hidden', mode !== 'lib');
   $('about').classList.toggle('hidden', mode !== 'lib');
   $('audio-area').classList.toggle('hidden', mode !== 'audio');
+  $('series-area').classList.toggle('hidden', mode !== 'series');
   const cur = (el, on) => on ? el.setAttribute('aria-current','page') : el.removeAttribute('aria-current');
-  cur($('nav-lib'), mode !== 'audio'); cur($('nav-audio'), mode === 'audio');
+  cur($('nav-lib'), mode === 'lib' || (mode === 'item' && cameFrom !== 'series'));
+  cur($('nav-series'), mode === 'series' || (mode === 'item' && cameFrom === 'series'));
+  cur($('nav-audio'), mode === 'audio');
 }
+
+/* ---- Clip basket (kept in this browser only) ---- */
+let BASKET = [];
+try { BASKET = JSON.parse(localStorage.getItem('storehouse_basket') || '[]'); if(!Array.isArray(BASKET)) BASKET = []; } catch(err){ BASKET = []; }
+function saveBasket(){
+  try { localStorage.setItem('storehouse_basket', JSON.stringify(BASKET)); } catch(err){}
+  $('bcount').textContent = BASKET.length;
+  $('basket-btn').classList.toggle('has', BASKET.length > 0);
+  renderBasket();
+}
+function basketHas(k, id){ return BASKET.some(b => b.k === k && b.id === id); }
+function addToBasket(k, id){
+  if(basketHas(k, id)) return false;
+  const e = IDX[k][id];
+  BASKET.push({k, id, t: e.t || 'Untitled', m: metaLine(e)});
+  saveBasket(); toast(`Added to your basket (${BASKET.length}).`);
+  return true;
+}
+function renderBasket(){
+  const ol = $('blist'); ol.innerHTML = '';
+  if(!BASKET.length){ ol.innerHTML = '<li class="empty">Your basket is empty. Open a sermon or illustration and click “Add to basket.”</li>'; return; }
+  BASKET.forEach((b, n) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<div><a href="#${b.k}/${b.id}">${esc(b.t)}</a>${b.m ? `<div class="rm">${esc(b.m)}</div>` : ''}</div><button type="button" class="quiet">Remove</button>`;
+    li.querySelector('a').onclick = () => { cameFrom = ''; toggleBasket(false); };
+    li.querySelector('button').onclick = () => { BASKET.splice(n, 1); saveBasket(); };
+    ol.appendChild(li);
+  });
+}
+function toggleBasket(open){ $('basket').classList.toggle('hidden', !open); if(open) $('bclose').focus(); }
+function toast(msg, ms = 3500){ const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.add('hidden'), ms); }
+$('basket-btn').onclick = () => toggleBasket($('basket').classList.contains('hidden'));
+$('bclose').onclick = () => toggleBasket(false);
+document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && !$('basket').classList.contains('hidden')) toggleBasket(false); });
+let clearArmed = false;
+$('bclear').onclick = ev => {
+  if(!BASKET.length) return;
+  if(!clearArmed){ clearArmed = true; ev.currentTarget.textContent = 'Click again to clear'; setTimeout(() => { clearArmed = false; $('bclear').textContent = 'Clear'; }, 4000); return; }
+  clearArmed = false; ev.currentTarget.textContent = 'Clear'; BASKET = []; saveBasket(); toast('Basket cleared.');
+};
+$('bcopy').onclick = async () => {
+  if(!BASKET.length) return toast('Your basket is empty.');
+  await loadIndex();
+  $('bcopy').textContent = 'Copying…';
+  const parts = [];
+  for(const b of BASKET){
+    let text = '';
+    try { text = await getText(b.k, b.id); } catch(err){ text = '(This item did not load.)'; }
+    parts.push(`${b.t}\n${'='.repeat(Math.min(b.t.length, 80))}\n${b.m}\n\n${text}\n`);
+  }
+  const plain = parts.join('\n\n' + '-'.repeat(60) + '\n\n') + `\n\nFrom Rev. David Holwick's Kerux Database, via ${SITE.title}.\n`;
+  $('bcopy').textContent = 'Copy all';
+  try { await navigator.clipboard.writeText(plain); toast(`Copied ${BASKET.length} item${BASKET.length === 1 ? '' : 's'}. Paste into a document or email.`, 5000); }
+  catch(err){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([plain], {type: 'text/plain'}));
+    a.download = 'storehouse-clips.txt'; a.click(); URL.revokeObjectURL(a.href);
+    toast('Copying was blocked, so the clips were saved as a text file instead.', 6000);
+  }
+};
+
+/* ---- Series ---- */
+let SERIES = null;
+async function loadSeries(){
+  if(!SERIES){
+    await loadIndex();
+    SERIES = await getJSON('data/series.json');
+    SERIES.forEach((s, n) => {
+      s.id = n;
+      s.hay = [s.n, s.p, ...s.m.map(i => { const e = IDX.s[i]; return (e.t || '') + ' ' + (e.k || ''); })].join(' ').toLowerCase();
+    });
+  }
+  return SERIES;
+}
+function skindChoice(){ return document.querySelector('input[name=skind]:checked').value; }
+function fillBooks(){
+  const sel = $('sbook'), prev = sel.value, k = skindChoice();
+  const counts = new Map();
+  for(const s of SERIES) if(s.k === k && s.b >= 0) counts.set(s.b, (counts.get(s.b) || 0) + 1);
+  sel.innerHTML = '<option value="">All books</option>' + [...counts].sort((a, b) => a[0] - b[0])
+    .map(([b, c]) => `<option value="${b}">${esc(META.books[b])} (${c})</option>`).join('');
+  if([...counts.keys()].map(String).includes(prev)) sel.value = prev;
+}
+function seriesLabel(s){ return s.k === 'i' ? `${META.books[s.b]}, ${s.p}` : s.n; }
+function renderSeriesList(){
+  const k = skindChoice(), b = $('sbook').value, subj = $('ssubj').value.trim().toLowerCase();
+  const terms = subj.split(/\s+/).filter(Boolean);
+  $('skhint').textContent = k === 'e'
+    ? 'Series the preacher labeled, like “part 3” or “sermon 2 of 10.”'
+    : 'Found automatically: three or more sermons by the same preacher working through the same book.';
+  let list = SERIES.filter(s => s.k === k && (b === '' || s.b === parseInt(b)) && terms.every(t => s.hay.includes(t)));
+  list.sort((x, y) => k === 'i' ? (x.b - y.b || y.m.length - x.m.length) : x.n.localeCompare(y.n));
+  const CAP = 150;
+  $('sstatus').textContent = list.length
+    ? `${list.length.toLocaleString()} series${list.length > CAP ? `, showing the first ${CAP}. Pick a book or subject to narrow the list` : ''}.`
+    : 'No series match. Try another book or a different subject.';
+  const ol = $('slist'); ol.innerHTML = '';
+  for(const s of list.slice(0, CAP)){
+    const li = document.createElement('li');
+    const sub = [k === 'e' ? s.p : '', s.b >= 0 && k === 'e' ? META.books[s.b] : '', `${s.m.length} parts`].filter(Boolean).join(' · ');
+    li.innerHTML = `<a href="#series/${s.id}"><div class="rt">${esc(seriesLabel(s))}${k === 'i' ? '<span class="badge">found by book</span>' : ''}</div><div class="rm">${esc(sub)}</div></a>`;
+    ol.appendChild(li);
+  }
+  ol.classList.toggle('hidden', !list.length);
+}
+function seriesFilterHash(){
+  const p = new URLSearchParams({k: skindChoice()});
+  if($('sbook').value) p.set('b', $('sbook').value);
+  if($('ssubj').value.trim()) p.set('q', $('ssubj').value.trim());
+  return '#series?' + p.toString();
+}
+async function showSeries(rest){
+  cameFrom = 'series';
+  setMode('series');
+  document.title = 'Sermon Series · ' + SITE.title;
+  $('sstatus').textContent = 'Loading series…';
+  try { await loadSeries(); } catch(err){ $('sstatus').textContent = 'The series list did not load. Check your internet connection and try again.'; return; }
+  const m = rest.match(/^\/(\d+)$/);
+  if(m){
+    const s = SERIES[parseInt(m[1])];
+    $('series-filters').classList.add('hidden'); $('slist').classList.add('hidden'); $('sstatus').textContent = '';
+    const d = $('sdetail'); d.classList.remove('hidden');
+    if(!s){ d.innerHTML = '<p>That series could not be found.</p>'; return; }
+    const sub = s.k === 'i'
+      ? `Sermons by ${s.p} on ${META.books[s.b]}, in the order of the book. This grouping was found automatically.`
+      : [s.p, s.b >= 0 ? META.books[s.b] : ''].filter(Boolean).join(' · ');
+    d.innerHTML = `<div class="bar"><button type="button" class="quiet" id="sback">Back to all series</button>
+      <button type="button" id="saddall">Add all ${s.m.length} to basket</button></div>
+      <h2>${esc(seriesLabel(s))}</h2><p class="hint">${esc(sub)}</p>
+      <ol>${s.m.map(i => { const e = IDX.s[i]; return `<li><a href="#s/${i}">${esc(e.t || 'Untitled')}</a>${e.s ? ` <span class="hint">(${esc(e.s)})</span>` : ''}</li>`; }).join('')}</ol>`;
+    $('sback').onclick = () => { if(history.length > 1) history.back(); else location.hash = '#series'; };
+    $('saddall').onclick = ev => {
+      let n = 0; for(const i of s.m) if(!basketHas('s', i)){ BASKET.push({k: 's', id: i, t: IDX.s[i].t || 'Untitled', m: metaLine(IDX.s[i])}); n++; }
+      saveBasket(); toast(n ? `Added ${n} sermon${n === 1 ? '' : 's'} to your basket.` : 'They are already in your basket.');
+      ev.currentTarget.textContent = 'In your basket'; ev.currentTarget.classList.add('added');
+    };
+    document.title = seriesLabel(s) + ' · ' + SITE.title;
+    window.scrollTo(0, 0);
+    return;
+  }
+  $('series-filters').classList.remove('hidden'); $('sdetail').classList.add('hidden');
+  const p = new URLSearchParams(rest.replace(/^\?/, ''));
+  const k = p.get('k'); if(k && $('sk-' + k)) $('sk-' + k).checked = true;
+  fillBooks();
+  $('sbook').value = p.get('b') || '';
+  if(document.activeElement !== $('ssubj')) $('ssubj').value = p.get('q') || '';
+  renderSeriesList();
+}
+document.querySelectorAll('input[name=skind]').forEach(r => r.addEventListener('change', () => { $('sbook').value = ''; history.replaceState(null, '', seriesFilterHash()); fillBooks(); renderSeriesList(); }));
+$('sbook').addEventListener('change', () => { history.replaceState(null, '', seriesFilterHash()); renderSeriesList(); });
+let stimer = null;
+$('ssubj').addEventListener('input', () => { clearTimeout(stimer); stimer = setTimeout(() => { history.replaceState(null, '', seriesFilterHash()); renderSeriesList(); }, 250); });
 
 
 /* ---- Audio sermons ---- */
@@ -444,26 +807,34 @@ async function showAudio(){
 
 /* ---- Routing: #i/123 or #s/45 opens an item; #q=...&k=...&p=... is a search ---- */
 async function route(){
-  const h = decodeURIComponent(location.hash.slice(1));
-  if(h === 'audio') return showAudio();
+  const raw = location.hash.slice(1);
+  const h = decodeURIComponent(raw);
+  if(h === 'audio'){ cameFrom = ''; return showAudio(); }
+  if(raw.startsWith('series')) return showSeries(raw.slice(6));
   const m = h.match(/^([is])\/(\d+)$/);
   if(m) return showItem(m[1], parseInt(m[2]));
+  cameFrom = '';
   show(false);
   document.title = SITE.title + " · Sermon & Illustration Library";
-  const params = new URLSearchParams(h);
+  const params = new URLSearchParams(raw);
   const q = params.get('q') || '';
   const k = params.get('k'); if(k && $('k-' + k)) $('k-' + k).checked = true;
+  const md = params.get('m'); $('m-' + (md && $('m-' + md) ? md : 'all')).checked = true;
+  updateModeText();
   $('q').value = q;
   if(q) await doSearch(q, parseInt(params.get('p') || '0'));
-  else { results = []; renderResults(); $('status').textContent = ''; }
+  else { results = []; lastQuery = ''; renderResults(); $('status').textContent = ''; }
 }
 function pushSearch(pg = 0){
   const q = $('q').value.trim();
-  const target = q ? `#q=${encodeURIComponent(q)}&k=${kindChoice()}&p=${pg}` : '#';
+  const target = q ? `#q=${encodeURIComponent(q)}&m=${modeChoice()}&k=${kindChoice()}&p=${pg}` : '#';
   if(location.hash === target || (!q && !location.hash)) route(); else location.hash = target;
 }
 $('search-form').addEventListener('submit', ev => { ev.preventDefault(); pushSearch(0); });
 document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', () => { if($('q').value.trim()) pushSearch(0); }));
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => { updateModeText(); if($('q').value.trim()) pushSearch(0); else $('q').focus(); }));
+$('nav-series').addEventListener('click', ev => { if(location.hash.startsWith('#series')){ ev.preventDefault(); location.hash = '#series'; } });
+saveBasket();
 $('prev').onclick = () => { pushSearch(page - 1); window.scrollTo(0, 0); };
 $('next').onclick = () => { pushSearch(page + 1); window.scrollTo(0, 0); };
 $('q').addEventListener('focus', () => loadIndex().then(() => { if(!lastQuery) $('status').textContent = ''; }), {once: true});
